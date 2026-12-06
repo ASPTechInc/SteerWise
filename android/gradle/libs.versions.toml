@@ -9,7 +9,7 @@
 [versions]
 androidGradlePlugin = "9.5.0"
 compileSdk = "36"
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 ndk = "30.0.16248370"
 
 [plugins]
