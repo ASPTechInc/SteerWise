@@ -31,7 +31,7 @@ dependencies:
   camera: ^0.12.2
   flutter:
     sdk: flutter
-  flutter_markdown_plus: ^1.0.12
+  flutter_markdown_plus: ^1.1.0
   flutter_tts: ^4.2.5
   package_info_plus: ^10.2.2
   permission_handler: ^13.1.1
