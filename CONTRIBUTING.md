@@ -38,7 +38,7 @@ SteerWise is a cross-platform Flutter app:
   `setState` (screens)
 - **Driving simulation**: rules in `lib/src/simulation/driving_game.dart` (plain Dart, unit tested),
   drawn by the painters in `lib/src/widgets/`
-- **Voice instructions**: [flutter_tts](https://pub.dev/packages/flutter_tts), shared through
+- **Voice instructions**: [stts](https://pub.dev/packages/stts), shared through
   `lib/src/services/tts_service.dart`
 - **Camera preview**: [camera](https://pub.dev/packages/camera) with
   [permission_handler](https://pub.dev/packages/permission_handler), in

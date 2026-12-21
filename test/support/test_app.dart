@@ -29,7 +29,7 @@ const _permissionChannel = MethodChannel(
   'flutter.baseflow.com/permissions/methods',
 );
 const _cameraChannel = MethodChannel('plugins.flutter.io/camera');
-const _ttsChannel = MethodChannel('flutter_tts');
+const _ttsChannel = MethodChannel('com.llfbandit.tts/methods');
 
 /// Records the URLs the app opens instead of opening them.
 class FakeUrlLauncher extends Fake
@@ -76,10 +76,10 @@ class FakePlatform {
     });
     messenger.setMockMethodCallHandler(_ttsChannel, (call) async {
       switch (call.method) {
-        case 'getEngines':
-          return ['org.nobody.multitts'];
-        case 'speak':
-          platform.spoken.add(call.arguments as String);
+        case 'isSupported':
+          return true;
+        case 'start':
+          platform.spoken.add((call.arguments as Map)['text'] as String);
           return 1;
         default:
           return 1;

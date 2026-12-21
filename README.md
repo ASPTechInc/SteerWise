@@ -84,7 +84,7 @@ See [planned-features.md](docs/md/planned-features.md).
 Main packages:
 
 - **[camera](https://pub.dev/packages/camera)** - Live camera preview
-- **[flutter_tts](https://pub.dev/packages/flutter_tts)** - Text-to-speech instructions (uses the device's speech engine; free engines such as RHVoice and eSpeak NG are on F-Droid)
+- **[stts](https://pub.dev/packages/stts)** - Text-to-speech instructions (uses the device's speech engine; free engines such as RHVoice and eSpeak NG are on F-Droid)
 - **[provider](https://pub.dev/packages/provider)** + **[shared_preferences](https://pub.dev/packages/shared_preferences)** - App state and saved settings
 
 ---

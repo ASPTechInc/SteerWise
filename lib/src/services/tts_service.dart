@@ -11,7 +11,7 @@ library;
 import 'package:flutter/foundation.dart';
 
 // Package imports:
-import 'package:flutter_tts/flutter_tts.dart';
+import 'package:stts/stts.dart';
 
 // Project imports:
 import 'package:steer_wise/src/utils/helpers.dart';
@@ -23,9 +23,9 @@ import 'package:steer_wise/src/utils/helpers.dart';
 /// Google services may have none installed; [speak] then returns false so
 /// the screen can explain how to install a free engine.
 class TtsService {
-  TtsService({FlutterTts? tts}) : _tts = tts;
+  TtsService({Tts? tts}) : _tts = tts;
 
-  FlutterTts? _tts;
+  Tts? _tts;
   bool _configured = false;
   bool? _available;
 
@@ -38,20 +38,21 @@ class TtsService {
       return _available = true;
     }
     try {
-      final engines = await (_tts ??= FlutterTts()).getEngines;
-      return _available = engines is List && engines.isNotEmpty;
+      // False when the system engine cannot start, as when none is installed.
+      return _available = await (_tts ??= Tts()).isSupported();
     } catch (e, stackTrace) {
-      logError('Could not list text-to-speech engines', e, stackTrace);
+      logError('Could not check for a text-to-speech engine', e, stackTrace);
       // Unknown: try to speak anyway rather than block speech.
       return _available = true;
     }
   }
 
-  Future<FlutterTts> _engine() async {
-    final tts = _tts ??= FlutterTts();
+  Future<Tts> _engine() async {
+    final tts = _tts ??= Tts();
     if (!_configured) {
       await tts.setLanguage('en-GB');
-      await tts.setSpeechRate(0.5);
+      // 1.0 is the engine's normal speed.
+      await tts.setRate(1.0);
       await tts.setVolume(1.0);
       await tts.setPitch(1.0);
       _configured = true;
@@ -66,8 +67,10 @@ class TtsService {
     if (!await isAvailable()) return false;
     try {
       final tts = await _engine();
-      await tts.stop();
-      await tts.speak(text);
+      await tts.start(
+        text,
+        options: const TtsOptions(mode: TtsQueueMode.flush),
+      );
     } catch (e, stackTrace) {
       logError('Text-to-speech failed', e, stackTrace);
     }

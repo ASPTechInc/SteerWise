@@ -139,7 +139,7 @@ SteerWise uses a lightweight approach:
 ## Voice Instructions
 
 - Instruction text is defined in `AppConstants.instructions`
-- Spoken by `TtsService`, one shared [`flutter_tts`](https://pub.dev/packages/flutter_tts) engine configured once with an `en-GB` voice. A new phrase interrupts the previous one, so screens never talk over each other
+- Spoken by `TtsService`, one shared [`stts`](https://pub.dev/packages/stts) engine configured once with an `en-GB` voice. A new phrase interrupts the previous one, so screens never talk over each other
 - Auto Mode moves to the next instruction every 8 seconds
 
 ---

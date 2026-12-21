@@ -19,20 +19,20 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:steer_wise/src/services/tts_service.dart';
 import 'package:steer_wise/src/widgets/speech_unavailable.dart';
 
-const _ttsChannel = MethodChannel('flutter_tts');
+const _ttsChannel = MethodChannel('com.llfbandit.tts/methods');
 
 void main() {
   late List<String> spoken;
 
-  void mockEngines(List<String> engines) {
+  void mockEngine({required bool installed}) {
     spoken = [];
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(_ttsChannel, (call) async {
           switch (call.method) {
-            case 'getEngines':
-              return engines;
-            case 'speak':
-              spoken.add(call.arguments as String);
+            case 'isSupported':
+              return installed;
+            case 'start':
+              spoken.add((call.arguments as Map)['text'] as String);
               return 1;
             default:
               return 1;
@@ -52,7 +52,7 @@ void main() {
   });
 
   test('speaks when an engine is installed', () async {
-    mockEngines(['org.nobody.multitts']);
+    mockEngine(installed: true);
     final tts = TtsService();
 
     expect(await tts.speak('Turn left'), isTrue);
@@ -60,7 +60,7 @@ void main() {
   });
 
   test('reports when no engine is installed', () async {
-    mockEngines([]);
+    mockEngine(installed: false);
     final tts = TtsService();
 
     expect(await tts.isAvailable(), isFalse);
@@ -69,7 +69,7 @@ void main() {
   });
 
   testWidgets('explains a missing engine once per session', (tester) async {
-    mockEngines([]);
+    mockEngine(installed: false);
     final tts = TtsService();
     late BuildContext context;
     await tester.pumpWidget(

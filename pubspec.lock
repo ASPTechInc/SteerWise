@@ -229,14 +229,6 @@ packages:
     description: flutter
     source: sdk
     version: "0.0.0"
-  flutter_tts:
-    dependency: "direct main"
-    description:
-      name: flutter_tts
-      sha256: ce5eb209b40e95f2f4a1397116c87ab2fcdff32257d04ed7a764e75894c03775
-      url: "https://pub.dev"
-    source: hosted
-    version: "4.2.5"
   flutter_web_plugins:
     dependency: transitive
     description: flutter
@@ -705,6 +697,30 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.4.1"
+  stts:
+    dependency: "direct main"
+    description:
+      name: stts
+      sha256: "801aea3e93f5c43d83532dbda6ab9c337050f85913e12546682828cffe16d27f"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.4.0"
+  stts_platform_interface:
+    dependency: transitive
+    description:
+      name: stts_platform_interface
+      sha256: "4fef6b234e403e8c129e41175addff009659c77034ca7a5659f9018fb52685e1"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.3.0"
+  stts_web:
+    dependency: transitive
+    description:
+      name: stts_web
+      sha256: ec1e7525e5e5ba3e5d8c10f41424b319c9fdd1f9c27dc9f54e2f5e84aa72576a
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.2.0"
   sync_http:
     dependency: transitive
     description:
